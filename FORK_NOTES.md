@@ -11,7 +11,9 @@ filters that build lacks.
   (`buildscripts/scripts/libaribb24.sh`) and wired into FFmpeg with
   `--enable-libaribb24` and `--enable-decoder=libaribb24`, for ARIB
   caption decoding. It is built without libpng, matching the custom
-  build's contents.
+  build's contents. (Upstream's `configure.ac` treats a missing
+  libpng as a hard error, so `libaribb24.sh` first rewrites that
+  check into a warning.)
 - `--enable-filter=yadif` and `--enable-filter=bwdif` are enabled in
   `buildscripts/flavors/default.sh`. Both filters are LGPL in
   FFmpeg 6.0, so the `--disable-gpl` configuration is unchanged.

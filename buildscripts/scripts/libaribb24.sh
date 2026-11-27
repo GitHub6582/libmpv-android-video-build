@@ -12,6 +12,11 @@ else
 	exit 255
 fi
 
+# Upstream configure.ac treats a missing libpng as fatal: the empty
+# action-if-not-found of PKG_CHECK_MODULES falls back to an error.
+# The reference build has no libpng, so make it genuinely optional.
+sed -i 's/\], \[\])$/], [AC_MSG_WARN([libpng not found - building aribb24 without PNG support])])/' configure.ac
+
 [ -f configure ] || ./bootstrap
 
 mkdir -p _build$ndk_suffix
