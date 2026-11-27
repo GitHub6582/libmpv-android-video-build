@@ -17,6 +17,12 @@ fi
 # The reference build has no libpng, so make it genuinely optional.
 sed -i 's/\], \[\])$/], [AC_MSG_WARN([libpng not found - building aribb24 without PNG support])])/' configure.ac
 
+# Upstream master is the LGPLv3 line but still calls itself 1.0.3,
+# while the v1.0.3 tag is GPLv3. FFmpeg's configure accepts a
+# GPL-free libaribb24 only when its version is higher than 1.0.3,
+# so label this post-1.0.3 snapshot 1.0.4.
+sed -i 's/\[aribb24\], \[1\.0\.3\]/[aribb24], [1.0.4]/' configure.ac
+
 [ -f configure ] || ./bootstrap
 
 mkdir -p _build$ndk_suffix

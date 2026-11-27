@@ -7,7 +7,9 @@ filters that build lacks.
 
 ## Changes from upstream
 
-- libaribb24 1.0.3 is built as a new dependency
+- libaribb24 (upstream master, labelled 1.0.4 — the v1.0.3 tag is
+  GPLv3 while master is LGPLv3, and FFmpeg only accepts a GPL-free
+  libaribb24 above version 1.0.3) is built as a new dependency
   (`buildscripts/scripts/libaribb24.sh`) and wired into FFmpeg with
   `--enable-libaribb24` and `--enable-decoder=libaribb24`, for ARIB
   caption decoding. It is built without libpng, matching the custom
