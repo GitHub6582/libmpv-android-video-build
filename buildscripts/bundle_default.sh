@@ -1,6 +1,10 @@
 # --------------------------------------------------
 set -euxo pipefail
 
+# The upload route used for this fork does not preserve executable
+# bits; restore them on every script before anything is invoked.
+find . -name '*.sh' -exec chmod +x {} +
+
 if [ -d "deps" ]; then
   sudo rm -r deps
 fi
