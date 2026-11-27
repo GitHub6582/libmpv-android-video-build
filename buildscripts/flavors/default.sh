@@ -76,6 +76,8 @@ cpuflags=
 	\
 	--enable-libxml2 \
 	\
+	--enable-libaribb24 \
+	\
 	--enable-avutil \
 	--enable-avcodec \
 	--enable-avfilter \
@@ -99,6 +101,7 @@ cpuflags=
 	--enable-decoder=hevc* \
 	--enable-decoder=av1* \
 	--enable-decoder=libdav1d \
+	--enable-decoder=libaribb24 \
 	--enable-decoder=theora \
 	--enable-decoder=msmpeg* \
 	--enable-decoder=mjpeg* \
@@ -222,6 +225,8 @@ cpuflags=
 	\
 	--enable-filter=overlay \
 	--enable-filter=equalizer \
+	--enable-filter=yadif \
+	--enable-filter=bwdif \
 	\
 	--enable-protocol=async \
 	--enable-protocol=cache \

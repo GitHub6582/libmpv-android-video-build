@@ -13,6 +13,7 @@ v_freetype=2-13-0
 v_mbedtls=3.4.0
 v_dav1d=1.2.0
 v_libxml2=2.10.3
+v_libaribb24=1.0.3
 v_ffmpeg=6.0
 v_mpv=78d43740f52db817d98bcf24fb30a76ab6fa13ff
 v_libogg=1.3.5
@@ -25,11 +26,12 @@ v_libvpx=1.13
 
 dep_mbedtls=()
 dep_dav1d=()
+dep_libaribb24=()
 dep_libvorbis=(libogg)
 if [ -n "${ENCODERS_GPL+x}" ]; then
-	dep_ffmpeg=(mbedtls dav1d libxml2 libvorbis libvpx libx264)
+	dep_ffmpeg=(mbedtls dav1d libxml2 libaribb24 libvorbis libvpx libx264)
 else
-	dep_ffmpeg=(mbedtls dav1d libxml2)
+	dep_ffmpeg=(mbedtls dav1d libxml2 libaribb24)
 fi
 dep_freetype2=()
 dep_fribidi=()
