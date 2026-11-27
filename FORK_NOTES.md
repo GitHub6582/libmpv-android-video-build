@@ -15,6 +15,10 @@ filters that build lacks.
 - `--enable-filter=yadif` and `--enable-filter=bwdif` are enabled in
   `buildscripts/flavors/default.sh`. Both filters are LGPL in
   FFmpeg 6.0, so the `--disable-gpl` configuration is unchanged.
+- `buildscripts/download.sh` invokes `include/download-deps.sh`
+  through `bash` explicitly: the file's executable bit is not
+  preserved by the upload route used for this fork, and the direct
+  invocation failed with "Permission denied" on the first run.
 
 ## Releases
 
